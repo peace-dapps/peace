@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Peace — Web3 Builder & Community Growth Strategist</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css?family=Inter:400,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <style>
+    body {
+      margin:0;
+      font-family:'Inter', Arial, sans-serif;
+      background:#f0f2f5;
+      color:#222;
+    }
+    header, footer {
+      text-align:center;
+      padding:1.1em 0;
+      font-weight:600;
+      color:#16aa58;
+    }
+    main {
+      max-width:900px;
+      margin:0 auto;
+      padding:0 1em;
+    }
+    /* HERO */
+    .hero {
+      text-align:center;
+      padding:2.5em 0 1em 0;
+    }
+    .profile-photo {
+      width:110px;
+      height:110px;
+      border-radius:50%;
+      margin-bottom:1em;
+      border:4px solid #16aa58;
+      object-fit:cover;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    .hero-title {
+      font-size:2.1em;
+      font-weight:700;
+      margin-bottom:0.3em;
+    }
+    .hero-username {
+      color:#16aa58;
+      font-weight:500;
+      font-size:1.2em;
+      margin-bottom:1em;
+      cursor:pointer;
+      user-select:all;
+      display:inline-block;
+    }
+    .hero-btns {
+      margin:1em 0;
+      display:flex;
+      justify-content:center;
+      gap:1em;
+    }
+    .hero-btns a, .hero-btns button {
+      background:#16aa58;
+      color:#fff;
+      border:none;
+      border-radius:10px;
+      padding:0.7em 1.6em;
+      font-weight:600;
+      cursor:pointer;
+      text-decoration:none;
+      font-size:1em;
+      transition:.2s;
+      box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    }
+    .hero-btns a:hover, .hero-btns button:hover {
+      background:#222;
+      transform: translateY(-2px);
+      box-shadow:0 6px 12px rgba(0,0,0,0.15);
+    }
+    /* CARDS */
+    .card {
+      background:#fff;
+      border-radius:18px;
+      box-shadow:0 8px 30px rgba(0,0,0,0.08);
+      margin:2em auto;
+      padding:2.2em 1.8em;
+    }
+    .section-title {
+      font-size:1.3em;
+      color:#16aa58;
+      font-weight:700;
+      margin-bottom:1.2em;
+    }
+    /* ABOUT */
+    .about-list {margin:.7em 0 0 0;padding:0;list-style:none;}
+    .about-list li {margin-bottom:0.5em;}
+    /* SKILLS */
+    .skills {display:flex;flex-direction:column;gap:1.5em;}
+    .skill-row {margin-bottom:0.7em;}
+    .skill-label {font-weight:600;}
+    .skill-bar-bg {
+      background:#eee;
+      border-radius:8px;
+      overflow:hidden;
+      width:100%;
+      height:20px;
+      margin-top:0.4em;
+      position:relative;
+    }
+    .skill-bar {
+      height:100%;
+      background:linear-gradient(90deg, #16aa58, #34d399);
+      width:0%;
+      transition:width 1.1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .skill-val {
+      position:absolute;
+      right:10px;
+      top:0;
+      height:100%;
+      font-size:1em;
+      color:#222;
+      font-weight:700;
+      display:flex;
+      align-items:center;
+    }
+    /* Communities & Projects */
+    .cards-row {
+      display:flex;
+      gap:1.2em;
+      flex-wrap:wrap;
+      justify-content:center;
+    }
+    .mini-card {
+      background:#f8f8f8;
+      border-radius:12px;
+      box-shadow:0 2px 8px rgba(0,0,0,0.05);
+      padding:1.2em 1.2em;
+      flex:1 1 250px;
+      min-width:0;
+      display:flex;
+      flex-direction: column;
+      text-align: center;
+      align-items:center;
+      transition:.2s;
+      cursor:pointer;
+      text-decoration:none;
+      color:#222;
+    }
+    .mini-card:hover {
+      background:#e6ffe7;
+      transform: translateY(-2px);
+      box-shadow:0 4px 12px rgba(0,0,0,0.1);
+    }
+    .mini-img {
+      width:50px;
+      height:50px;
+      border-radius:50%;
+      background:#16aa58;
+      object-fit:cover;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      font-size:1.2em;
+      color:#fff;
+      margin-bottom: 0.8em;
+    }
+    .mini-img i {
+      font-size: 25px;
+      color: #fff;
+    }
+    .mini-card h3 {
+      font-size: 1.1em;
+      margin: 0.2em 0;
+    }
+    .mini-card p {
+      font-size: 0.9em;
+      color: #555;
+      margin: 0.5em 0 1em;
+    }
+    .card-btn {
+      background:#16aa58;
+      color:#fff;
+      border:none;
+      border-radius:8px;
+      padding:0.6em 1.2em;
+      font-weight:600;
+      cursor:pointer;
+      text-decoration:none;
+      font-size:0.9em;
+      transition:.2s;
+    }
+    .card-btn:hover {
+      background: #222;
+    }
+    /* Testimonials */
+    .testimonial-list {
+      display:flex;
+      gap:1.2em;
+      overflow-x:auto;
+      padding-bottom:0.5em;
+    }
+    .testimonial {
+      background:#f8f8f8;
+      border-radius:12px;
+      box-shadow:0 2px 8px rgba(0,0,0,0.05);
+      padding:1.5em;
+      min-width:250px;
+    }
+    .testimonial-name {color:#16aa58;font-weight:700;}
+    .testimonial-quote {font-size:1em;margin:0.8em 0 0.5em 0;line-height:1.6;}
+    /* Contact */
+    .contact-links {
+      display:flex;
+      gap:1em;
+      flex-wrap:wrap;
+      margin-bottom:1.5em;
+    }
+    .contact-link {
+      background:#f9fff9;
+      color:#16aa58;
+      border-radius:10px;
+      padding:0.6em 1.2em;
+      font-weight:600;
+      cursor:pointer;
+      transition:.2s;
+      text-decoration:none;
+      box-shadow:0 0 0 1px #eee;
+      display:flex;
+      align-items:center;
+      gap:0.5em;
+    }
+    .contact-link:hover {background:#16aa58;color:#fff;}
+    .contact-link i {
+      color: #16aa58;
+      transition: color 0.2s;
+      font-size: 20px;
+    }
+    .contact-link:hover i {
+      color: #fff;
+    }
+    .contact-form {
+      display:flex;
+      flex-direction:column;
+      gap:0.9em;
+      max-width:400px;
+    }
+    .contact-form input, .contact-form textarea {
+      background:#f3f3f3;
+      border-radius:8px;
+      border:1px solid #ccc;
+      padding:0.8em;
+      color:#222;
+      font-size:1em;
+      transition: all 0.3s ease;
+    }
+    .contact-form input:focus, .contact-form textarea:focus {
+      border-color:#16aa58;
+      background:#e6ffe7;
+      outline:none;
+      box-shadow: 0 0 5px rgba(22, 170, 88, 0.5);
+    }
+    .contact-form button {
+      background:#16aa58;
+      color:#fff;
+      font-weight:700;
+      padding:0.8em;
+      border-radius:8px;
+      border:none;
+      cursor:pointer;
+      transition:.2s;
+    }
+    .contact-form button:hover {
+      background:#222;
+      transform: translateY(-2px);
+    }
+    .toast {
+      position:fixed;
+      bottom:2em;
+      left:50%;
+      transform:translateX(-50%);
+      background:#16aa58;
+      color:#fff;
+      font-weight:700;
+      padding:1em 2em;
+      border-radius:10px;
+      opacity:0;
+      transition:.4s;
+      z-index:99;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    .toast.show {opacity:1;}
+    @media (max-width:700px) {
+      .card {padding:1.5em 1em;}
+      .mini-card {flex-basis: 100%;}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    Peace — Web3 Builder &amp; Community Growth Strategist
+  </header>
+  <main>
+    <div class="hero">
+      <img class="profile-photo" src="https://i.supaimg.com/bee6c85f-8ae3-4e8b-b709-e8828fb9024c.jpg" alt="Peace profile photo" />
+      <div class="hero-title">Peace <br/> Web3 Builder &amp; Community Growth Strategist</div>
+      <div class="hero-username">Peace_Onchain</div>
+      <div class="hero-btns">
+        <button onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Contact</button>
+        <a href="https://github.com/peace-dapps" target="_blank">GitHub</a>
+      </div>
+    </div>
+    <div class="card">
+      <div class="section-title">About</div>
+      <div>
+        <strong>Attention Web3 Projects:</strong> I’m a memecoin trader, researcher, developer, project manager, community manager &amp; moderator, hype strategist, and content writer. Driven to grow communities, deliver results, and maximize attention.
+      </div><br/><br/>
+      <ul class="about-list">
+        <li>• Lead dev &amp; strategist for 25+ Web3 launches</li>
+        <li>• Managed communities of 150–2k members</li>
+        <li>• Alpha signals &amp; content for top memecoin channels</li>
+        <li>• Project manager for NFT/presale platforms</li>
+        <li>• Moderator &amp; growth for Telegram groups</li>
+      </ul>
+    </div>
+    <div class="card">
+      <div class="section-title">Skills</div>
+      <div class="skills">
+        <div class="skill-row">
+          <div class="skill-label">Full stack developer</div>
+          <div class="skill-bar-bg">
+            <div class="skill-bar" data-val="92"></div>
+            <span class="skill-val">92%</span>
+          </div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-label">Project manager</div>
+          <div class="skill-bar-bg">
+            <div class="skill-bar" data-val="97"></div>
+            <span class="skill-val">97%</span>
+          </div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-label">Community manager &amp; moderator</div>
+          <div class="skill-bar-bg">
+            <div class="skill-bar" data-val="93"></div>
+            <span class="skill-val">93%</span>
+          </div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-label">Hype Strategist (social growth)</div>
+          <div class="skill-bar-bg">
+            <div class="skill-bar" data-val="89"></div>
+            <span class="skill-val">89%</span>
+          </div>
+        </div>
+        <div class="skill-row">
+          <div class="skill-label">Content writing</div>
+          <div class="skill-bar-bg">
+            <div class="skill-bar" data-val="90"></div>
+            <span class="skill-val">90%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="section-title">Communities I’ve Built</div>
+      <div class="cards-row">
+        <a class="mini-card" href="https://t.me/OX_calls" target="_blank">
+          <div class="mini-img"><i class="fas fa-bolt"></i></div>
+          <h3>Ox calls</h3>
+          <p>memecoin signals, maximum research</p>
+        </a>
+        <a class="mini-card" href="https://t.me/+EEvd5xbzeuhhZWY0" target="_blank">
+          <div class="mini-img"><i class="fas fa-bullhorn"></i></div>
+          <h3>Ox Syndicates</h3>
+          <p>community for web3 chads</p>
+        </a>
+        <a class="mini-card" href="https://t.me/Peace_Web3_Insider" target="_blank">
+          <div class="mini-img"><i class="fas fa-users"></i></div>
+          <h3>Web3 insider</h3>
+          <p>personal proof-of-work channel</p>
+        </a>
+      </div>
+    </div>
+    <div class="card">
+      <div class="section-title">Projects</div>
+      <div class="cards-row">
+        <a class="mini-card" href="#" target="_blank">
+          <div class="mini-img"><i class="fas fa-globe"></i></div>
+          <h3>Website for memecoins</h3>
+          <p>Polished landing for memecoin launches</p>
+        </a>
+        <a class="mini-card" href="#" target="_blank">
+          <div class="mini-img"><i class="fas fa-gem"></i></div>
+          <h3>NFT minting tool</h3>
+          <p>Fast, secure NFT minter</p>
+        </a>
+        <a class="mini-card" href="#" target="_blank">
+          <div class="mini-img"><i class="fas fa-robot"></i></div>
+          <h3>Web3 personal AI</h3>
+          <p>Your personal AI for web3</p>
+        </a>
+        <a class="mini-card" href="#" target="_blank">
+          <div class="mini-img"><i class="fas fa-image"></i></div>
+          <h3>Solana NFT gallery</h3>
+          <p>View collections by wallet</p>
+        </a>
+        <a class="mini-card" href="#" target="_blank">
+          <div class="mini-img"><i class="fas fa-rocket"></i></div>
+          <h3>Presale website</h3>
+          <p>Dynamic, secure presale platform</p>
+        </a>
+      </div>
+    </div>
+    <div class="card">
+      <div class="section-title">Testimonials</div>
+      <div class="testimonial-list">
+        <div class="testimonial">
+          <div class="testimonial-quote">“Peace’s memecoin signals saved our launch — trust and research-driven.”</div>
+          <div class="testimonial-name">Kai, Trader</div>
+        </div>
+        <div class="testimonial">
+          <div class="testimonial-quote">“Incredible community building and roadmap support.”</div>
+          <div class="testimonial-name">Sora, Founder NeutralAI</div>
+        </div>
+        <div class="testimonial">
+          <div class="testimonial-quote">“Turned our socials into growth engines.”</div>
+          <div class="testimonial-name">Maya, Marketing Lead StakeLabs</div>
+        </div>
+        <div class="testimonial">
+          <div class="testimonial-quote">“Professional PM and dev — delivered on time.”</div>
+          <div class="testimonial-name">Jon, CTO Dark Protocol</div>
+        </div>
+        <div class="testimonial">
+          <div class="testimonial-quote">“Top-notch research and alpha.”</div>
+          <div class="testimonial-name">Lina, Analyst</div>
+        </div>
+        <div class="testimonial">
+          <div class="testimonial-quote">“Helped design our presale and community incentives.”</div>
+          <div class="testimonial-name">Raj, Growth</div>
+        </div>
+        <div class="testimonial">
+          <div class="testimonial-quote">“Peace is the go-to hype strategist for Web3.”</div>
+          <div class="testimonial-name">Noah, DAO Ops</div>
+        </div>
+      </div>
+    </div>
+    <div class="card" id="contact">
+      <div class="section-title">Contact</div>
+      <div class="contact-links">
+        <a class="contact-link" href="https://x.com/Peace_Onchain" target="_blank">
+         <i class="fab fa-x-twitter"></i>
+           @peace_onchain
+        </a>
+        <a class="contact-link" href="https://t.me/peace_onchain" target="_blank">
+          <i class="fab fa-telegram-plane"></i>
+           @peace_onchain
+        </a>
+        <a class="contact-link" href="https://github.com/peace-dapps" target="_blank">
+          <i class="fab fa-github"></i>
+           peace-dapps
+        </a>
+      </div>
+      <form class="contact-form" id="contact-form" autocomplete="off" novalidate>
+        <input name="name" type="text" placeholder="Name" required />
+        <input name="email" type="email" placeholder="Email" required />
+        <textarea name="message" placeholder="Message" rows="3" required></textarea>
+        <button type="submit">Send</button>
+      </form>
+      <div class="toast" id="toast"></div>
+    </div>
+  </main>
+  <footer>
+    &copy; 2025 Peace_Onchain
+  </footer>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Animate skills
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    document.querySelectorAll('.skill-bar').forEach(bar => {
+                        const val = bar.getAttribute('data-val');
+                        bar.style.width = val + '%';
+                    });
+                    observer.disconnect();
+                }
+            });
+        }, { threshold: 0.5 });
+        observer.observe(document.querySelector('.skills'));
+
+        // Contact form fake submit & validation
+        document.getElementById('contact-form').onsubmit = (e) => {
+            e.preventDefault();
+            const form = e.target;
+            const name = form.name.value.trim();
+            const email = form.email.value.trim();
+            const msg = form.message.value.trim();
+
+            if (!name || !email || !msg || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                showToast("Please fill in all fields with a valid email.");
+                return;
+            }
+
+            showToast("Message sent! Peace will reply soon.");
+            form.reset();
+        };
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 1600);
+        }
+    });
+  </script>
+</body>
+</html>
